@@ -1,0 +1,460 @@
+
+/* 1. Basic Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+
+/* 2. Sidebar */
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #000;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    color: #1DB954;
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 22px;
+}
+
+.sidebar a {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    color: white;
+}
+
+.playlist {
+    margin-top: 35px;
+}
+
+.playlist h3 {
+    margin-bottom: 25px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* 3. Main Content and Topbar */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
+    background: linear-gradient(#252525, #121212 450px);
+}
+
+.topbar, .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar {
+    margin-bottom: 35px;
+}
+
+.navigation-buttons button {
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 10px 14px;
+    margin-right: 8px;
+}
+
+.profile {
+    background: #000;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+
+/* 4. Welcome and Music Sections */
+.welcome, .music-section {
+    margin-bottom: 40px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome p, .music-card p, .album-card p,
+.artist-card p {
+    color: #b3b3b3;
+}
+
+.music-section h2 {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.section-heading a {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+/* 5. Recently Played Grid */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.music-card {
+    display: flex;
+    align-items: center;
+    background: #303030;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.music-card:hover {
+    background: #404040;
+}
+
+.music-card img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.music-card div {
+    padding: 12px;
+}
+
+.music-card h3, .album-card h3,
+.artist-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.music-card p, .album-card p,
+.artist-card p {
+    font-size: 12px;
+}
+
+
+/* 6. Album and Artist Grids */
+.album-grid, .artist-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.album-grid {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.artist-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.album-card, .artist-card {
+    padding: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.album-card {
+    background: #181818;
+}
+
+.album-card:hover, .artist-card:hover {
+    background: #282828;
+}
+
+.album-card img, .artist-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+.album-card img {
+    border-radius: 6px;
+}
+
+.artist-card img {
+    border-radius: 50%;
+}
+
+.album-card p, .artist-card p {
+    line-height: 1.5;
+}
+
+
+/* 7. Music Player */
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 85px;
+    background: #181818;
+    border-top: 1px solid #333;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.current-song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 25%;
+}
+
+.current-song img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.current-song h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.current-song p {
+    color: #b3b3b3;
+    font-size: 11px;
+}
+
+.like {
+    color: #b3b3b3;
+    font-size: 22px;
+}
+
+.player-controls {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.control-buttons span {
+    color: #b3b3b3;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.control-buttons span:hover {
+    color: white;
+}
+
+.control-buttons .play-button {
+    background: white;
+    color: black;
+    padding: 9px 12px;
+    border-radius: 50%;
+}
+
+.progress-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: #b3b3b3;
+}
+
+.progress-bar, .volume-bar {
+    height: 4px;
+    background: #535353;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    flex: 1;
+}
+
+.progress {
+    width: 35%;
+    height: 100%;
+    background: #1DB954;
+    border-radius: 5px;
+}
+
+.volume {
+    width: 20%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-bar {
+    width: 80px;
+}
+
+
+/* 8. Mobile Menu */
+#menu-toggle {
+    display: none;
+}
+
+
+/* 9. Tablet Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .album-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .artist-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* 10. Mobile Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: calc(100vh - 85px);
+        z-index: 20;
+    }
+
+    #menu-toggle:checked ~ .container .sidebar {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .navigation-buttons, .volume, .like,
+    .progress-area {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .music-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .album-grid, .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .album-card, .artist-card {
+        padding: 10px;
+    }
+
+    .profile {
+        font-size: 11px;
+    }
+
+    .player {
+        padding: 10px;
+        min-height: 75px;
+    }
+
+    .current-song {
+        width: 45%;
+        gap: 7px;
+    }
+
+    .current-song img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .current-song h4 {
+        font-size: 11px;
+    }
+
+    .current-song p {
+        font-size: 10px;
+    }
+
+    .player-controls {
+        width: 50%;
+    }
+
+    .control-buttons {
+        gap: 12px;
+        margin-bottom: 0;
+    }
+
+    .control-buttons span {
+        font-size: 13px;
+    }
+
+    .control-buttons .play-button {
+        padding: 7px 9px;
+    }
+}
